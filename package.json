@@ -1,0 +1,34 @@
+{
+  "name": "blockchain-demo",
+  "version": "1.0.0",
+  "description": "Blockchain Demo built with NestJS backend + Next.js frontend in one app",
+  "private": true,
+  "scripts": {
+    "dev": "nest start --watch",
+    "build": "node -e \"require('fs').rmSync('.next',{recursive:true,force:true})\" && next build && nest build",
+    "start": "nest start",
+    "start:dev": "nest start --watch",
+    "start:prod": "node -e \"process.env.NODE_ENV='production'; require('./dist/main')\""
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "next": "^15.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^11.0.0",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.0"
+  }
+}
