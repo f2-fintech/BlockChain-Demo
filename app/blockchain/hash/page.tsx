@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { GuideCard } from '@/components/GuideCard';
+import { StepNav } from '@/components/StepNav';
 import { sha256 } from '@/lib/sha256';
 
 export default function HashPage() {
@@ -11,7 +12,11 @@ export default function HashPage() {
   return (
     <div className="container">
       <div className="fintech-page-header">
+        <div className="fintech-step-tag">Step 1 of 5 &middot; Cryptography</div>
         <h1>SHA256 Hash</h1>
+        <p className="fintech-page-subtitle">
+          Every piece of text produces a unique 64-character digital fingerprint. Change one character and watch the entire hash transform.
+        </p>
       </div>
 
       <div className="row">
@@ -31,6 +36,39 @@ export default function HashPage() {
                     value={data}
                     onChange={(e) => setData(e.target.value)}
                   />
+                  <div className="fintech-helper-row">
+                    <span>Quick examples:</span>
+                    <button
+                      type="button"
+                      className="btn btn-default btn-xs"
+                      onClick={() => setData('Hello')}
+                    >
+                      Try &quot;Hello&quot;
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-default btn-xs"
+                      onClick={() => setData('hello')}
+                    >
+                      Try &quot;hello&quot;
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-default btn-xs"
+                      onClick={() => setData('FINTECH: Alice -> Bob $25.00')}
+                    >
+                      Sample Transaction
+                    </button>
+                    {data && (
+                      <button
+                        type="button"
+                        className="btn btn-link btn-xs"
+                        onClick={() => setData('')}
+                      >
+                        Clear
+                      </button>
+                    )}
+                  </div>
                 </div>
               </div>
               <div className="form-group">
@@ -39,6 +77,10 @@ export default function HashPage() {
                 </label>
                 <div className="col-sm-10">
                   <input className="form-control" id="hash" type="text" value={hash} disabled />
+                  <p className="fintech-field-hint">
+                    Always 64 hex characters ({data.length} input character{data.length === 1 ? '' : 's'} hashed).
+                    Same input always gives the exact same fingerprint.
+                  </p>
                 </div>
               </div>
             </form>
@@ -50,13 +92,15 @@ export default function HashPage() {
             title="What is a Hash?"
             summary="A SHA-256 hash converts any input text into a unique 64-character digital fingerprint."
             trySteps={[
-              'Type "Hello" in the Data box and look at the Hash.',
-              'Change just "H" to lowercase "h" — the entire hash changes completely.',
+              'Click Try "Hello" and notice the first few characters of the Hash.',
+              'Now click Try "hello" — changing just one capital letter changes all 64 characters.',
             ]}
-            takeaway="Even the smallest change in data produces a totally different hash, making tampering easy to spot."
+            takeaway="Hashing is one-way: you can verify data matches a fingerprint, without exposing private data inside the hash."
           />
         </div>
       </div>
+
+      <StepNav stepNumber={1} next={{ href: '/blockchain/block', label: 'Block Mining' }} />
     </div>
   );
 }

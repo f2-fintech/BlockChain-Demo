@@ -1,11 +1,16 @@
 import { ChainRow } from '@/components/ChainRow';
 import { GuideCard } from '@/components/GuideCard';
+import { StepNav } from '@/components/StepNav';
 
 export default function BlockchainPage() {
   return (
     <div className="container-fluid">
       <div className="fintech-page-header">
+        <div className="fintech-step-tag">Step 3 of 5 &middot; Immutability</div>
         <h1>Blockchain</h1>
+        <p className="fintech-page-subtitle">
+          Each block stores the previous block&apos;s hash (<code>Prev</code>). Editing one block breaks every block after it.
+        </p>
       </div>
       <GuideCard
         title="How Blocks Link Together"
@@ -18,6 +23,11 @@ export default function BlockchainPage() {
         compact
       />
       <ChainRow chainId={1} />
+      <StepNav
+        stepNumber={3}
+        prev={{ href: '/blockchain/block', label: 'Block Mining' }}
+        next={{ href: '/blockchain/distributed', label: 'Distributed' }}
+      />
     </div>
   );
 }
